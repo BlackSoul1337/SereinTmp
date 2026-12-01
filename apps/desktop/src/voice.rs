@@ -1486,6 +1486,10 @@ impl Voice {
 			&& !call.server_deafened
 		{
 			let controls = *live.controls.borrow();
+			// The transport snapshot lingers past the last speaking frame, so a device change
+			// can leave the local user listed while capture is blocked. Drop the local entry
+			// unless audio is ready, matching the PTT gate below; remote speakers are untouched.
+			let audio_ready = live.audio.is_ready();
 			ui.voice_speaking.extend(
 				live.speakers
 					.borrow()
@@ -1493,8 +1497,8 @@ impl Voice {
 					.copied()
 					.filter(|user| {
 						*user != 0
-							&& !(controls.muted
-								&& state.user.as_ref().is_some_and(|own| own.id.0 == *user))
+							&& !(state.user.as_ref().is_some_and(|own| own.id.0 == *user)
+								&& (controls.muted || !audio_ready))
 					})
 					.map(Id),
 			);
@@ -2743,10 +2747,11 @@ mod tests {
 	}
 	#[test]
 	fn ptt_ring_poll_wires_readiness_and_keeps_voice_activity_and_remotes() {
-		// The audio worker stays behind its ready=false gate: no device is enumerated or
-		// opened, so is_ready() is false throughout. The transport is a pending task and the
-		// speakers watch stands in for the audio-energy snapshot, so every case is offline
-		// and deterministic. The full gate matrix (including ready audio) is covered by
+		// The audio worker stays behind its gate: no device is enumerated or opened, so
+		// is_ready() is false throughout (readiness cannot be simulated without a device).
+		// The transport is a pending task and the speakers watch stands in for the audio-energy
+		// snapshot, so every case is offline and deterministic. The full PTT gate matrix
+		// (including ready audio) is covered by
 		// ptt_ring_requires_eligible_transmission_and_ready_audio.
 		let runtime = Runtime::new().unwrap();
 		let mut state = test_support::voice_demo_state();
@@ -2809,14 +2814,28 @@ mod tests {
 		ui.voice_push_to_talk = true;
 		ui.voice_ptt_active = true;
 		assert!(!lit(&mut manager, &mut state, &mut ui), "unready audio");
-		// Voice Activity audio energy still lights the local ring without PTT, and a
-		// remote speaker is reported unchanged.
+		// A stale local entry in the transport snapshot (the speaking linger after a device
+		// change) must not light the ring while audio is unready, even with PTT held. Remote
+		// speakers survive.
 		let mut snapshot = [0; 64];
 		snapshot[0] = own.0;
 		snapshot[1] = 2;
 		speaking_tx.send_replace(snapshot);
+		assert!(
+			!lit(&mut manager, &mut state, &mut ui),
+			"stale local snapshot, PTT held, unready"
+		);
+		assert!(
+			ui.voice_speaking.contains(&Id(2)),
+			"remote survives unready"
+		);
+		// Voice Activity reads the same snapshot, so an unready microphone keeps the local
+		// ring off there too; the remote speaker is still reported.
 		ui.voice_push_to_talk = false;
-		assert!(lit(&mut manager, &mut state, &mut ui), "voice activity");
+		assert!(
+			!lit(&mut manager, &mut state, &mut ui),
+			"voice activity, unready"
+		);
 		assert!(ui.voice_speaking.contains(&Id(2)), "remote unchanged");
 		// A remote speaker keeps its ring even when the local user is muted.
 		state.voice.active.as_mut().unwrap().muted = true;

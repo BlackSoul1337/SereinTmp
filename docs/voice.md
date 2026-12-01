@@ -447,7 +447,10 @@ While Push to Talk is held and the microphone is eligible to transmit, the local
 also lights immediately, even in silence, like the official client. It follows the
 effective transmission state, so the existing release delay keeps it lit until
 transmission ends and mute, deafen, server mute/deafen, missing SPEAK, push-to-mute, an
-unavailable microphone or an inactive call keep it off. This is local presentation only:
+unavailable microphone or an inactive call keep it off. The local indicator also requires
+acknowledged device readiness: a device change keeps the call connected while replacement
+streams open, and both the push-to-talk ring and any lingering activity snapshot stay off
+until capture resumes. This is local presentation only:
 it generates no synthetic audio and changes no outgoing speaking notification, which
 already reflects transmission; remote participant indicators stay audio-based. Activity
 snapshots contain at most 64 IDs (512 bytes), update at most ten times per second, and
