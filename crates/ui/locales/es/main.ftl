@@ -92,6 +92,8 @@ your-account = tu cuenta
 reconnecting = Reconectando…
 hide-chat = Ocultar chat
 show-chat = Mostrar chat
+guild-folders-mentions-above = Ir a las menciones sin leer de arriba
+guild-folders-mentions-below = Ir a las menciones sin leer de abajo
 settings-text-sizes = Tamaño del texto
 settings-text-size-chat = Mensajes del chat
 settings-text-size-channels = Lista de canales
@@ -940,6 +942,12 @@ extensions-ui-card-body-finish-removing-this-extension-and-its-local-data = Term
 # Context: card_body
 extensions-ui-card-body-open-tool = Abrir herramienta
 # Context: card_body
+extensions-ui-card-body-ungrouped = Mostrar entradas sin agrupar
+# Context: card_body
+extensions-ui-card-body-ungrouped-hint = Colocar las entradas de este complemento directamente en los menús, la barra del mensaje y la barra de escritura en lugar de bajo su nombre en Extensions o Tools.
+# Context: settings
+extensions-ui-plugin-bar-left = Botones de complementos a la izquierda
+# Context: card_body
 extensions-ui-card-body-plugin = Complemento
 # Context: card_body
 extensions-ui-card-body-remove = Eliminar
@@ -955,8 +963,6 @@ extensions-ui-card-body-update = Actualizar
 extensions-ui-composer-menu-tools = Herramientas
 # Context: consent_modal
 extensions-ui-consent-modal-allow-every-listed-permission-to-continue = Permita que todos los permisos enumerados continúen.
-# Context: consent_modal
-extensions-ui-consent-modal-allow-this-extension-to = Permitir que esta extensión
 # Context: consent_modal
 extensions-ui-consent-modal-by = por
 # Context: consent_modal
@@ -985,15 +991,6 @@ extensions-ui-consent-modal-view-source = Ver fuente
 extensions-ui-preview-image-preview = Avance
 # Context: preview_image
 extensions-ui-preview-image-view-preview = Ver vista previa
-# Context: preview_modal
-extensions-ui-preview-modal-close-preview = Cerrar vista previa
-# Context: preview_modal
-extensions-ui-preview-modal-creator-preview = Vista previa del creador
-# Context: preview_modal
-extensions-ui-preview-modal-example-deleted-message-appearance = Ejemplo de apariencia de mensaje eliminado
-# Context: preview_modal
-extensions-ui-preview-modal-selecting-artwork-sends-it-as-an-image-attachment = Al seleccionar la obra de arte, se envía como una imagen adjunta.
-extensions-ui-preview-modal-unavailable-artwork-falls-back-to-images = Los emojis y stickers no disponibles se envían como imágenes adjuntas.
 # Context: settings
 extensions-ui-settings-no-extensions-yet = Aún no hay extensiones
 # Context: settings
@@ -1034,8 +1031,6 @@ extensions-ui-theme-preview-bar-theme-preview = Vista previa del tema
 extensions-ui-toolbar-checking-for-packages-and-updates = Comprobando paquetes y actualizaciones
 # Context: toolbar
 extensions-ui-toolbar-clear-search = Borrar búsqueda
-# Context: toolbar
-extensions-ui-toolbar-dismiss = Descartar
 # Context: toolbar
 extensions-ui-toolbar-import-theme = Importar tema…
 # Context: toolbar
@@ -4824,6 +4819,14 @@ text-menu-cut = Cortar
 text-menu-copy = Copiar
 text-menu-paste = Pegar
 text-menu-select-all = Seleccionar todo
+# Context: text_menu
+spelling-no-suggestions = No hay sugerencias
+# Context: text_menu
+spelling-add-to-dictionary = Añadir al diccionario
+# Context: text_menu
+spelling-check-spelling = Corrector ortográfico
+# Context: text_menu
+spelling-languages = Idiomas
 # Context: media_box
 forum-composer-attached-files = { $count ->
     [one] { $count } archivo adjunto
@@ -4960,3 +4963,28 @@ group-add-title = Agregar amigos al MD
 group-add-subtitle = Elige un amigo para agregarlo a este grupo.
 group-add-full = Este grupo ha alcanzado el límite de 10 personas.
 group-add-confirm = Agregar amigo
+
+# Context: folded_messages
+timeline-folded-blocked-messages =
+    { $count ->
+        [one] { $count } mensaje bloqueado
+       *[other] { $count } mensajes bloqueados
+    }
+# Context: folded_messages
+timeline-folded-ignored-messages =
+    { $count ->
+        [one] { $count } mensaje ignorado
+       *[other] { $count } mensajes ignorados
+    }
+# Context: folded_messages
+timeline-folded-messages-show =
+    { $count ->
+        [one] Mostrar mensaje
+       *[other] Mostrar mensajes
+    }
+# Context: folded_messages
+timeline-folded-messages-hide =
+    { $count ->
+        [one] Ocultar mensaje
+       *[other] Ocultar mensajes
+    }

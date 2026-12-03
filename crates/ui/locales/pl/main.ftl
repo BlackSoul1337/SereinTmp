@@ -92,6 +92,8 @@ your-account = Twoje konto
 reconnecting = Ponowne łączenie…
 hide-chat = Ukryj czat
 show-chat = Pokaż czat
+guild-folders-mentions-above = Przejdź do nieprzeczytanych wzmianek powyżej
+guild-folders-mentions-below = Przejdź do nieprzeczytanych wzmianek poniżej
 settings-text-sizes = Rozmiar tekstu
 settings-text-size-chat = Wiadomości na czacie
 settings-text-size-channels = Lista kanałów
@@ -944,6 +946,12 @@ extensions-ui-card-body-finish-removing-this-extension-and-its-local-data = Zako
 # Context: card_body
 extensions-ui-card-body-open-tool = Otwórz narzędzie
 # Context: card_body
+extensions-ui-card-body-ungrouped = Pokaż pozycje bez grupowania
+# Context: card_body
+extensions-ui-card-body-ungrouped-hint = Umieść pozycje tej wtyczki bezpośrednio w menu, pasku wiadomości i pasku pisania zamiast pod jej nazwą w Extensions lub Tools.
+# Context: settings
+extensions-ui-plugin-bar-left = Przyciski wtyczek po lewej
+# Context: card_body
 extensions-ui-card-body-plugin = Wtyczka
 # Context: card_body
 extensions-ui-card-body-remove = Usuń
@@ -959,8 +967,6 @@ extensions-ui-card-body-update = Zaktualizuj
 extensions-ui-composer-menu-tools = Narzędzia
 # Context: consent_modal
 extensions-ui-consent-modal-allow-every-listed-permission-to-continue = Aby kontynuować, przyznaj wszystkie wymienione uprawnienia.
-# Context: consent_modal
-extensions-ui-consent-modal-allow-this-extension-to = Zezwól temu rozszerzeniu na:
 # Context: consent_modal
 extensions-ui-consent-modal-by = Autor:
 # Context: consent_modal
@@ -989,15 +995,6 @@ extensions-ui-consent-modal-view-source = Wyświetl kod źródłowy
 extensions-ui-preview-image-preview = Podgląd
 # Context: preview_image
 extensions-ui-preview-image-view-preview = Zobacz podgląd
-# Context: preview_modal
-extensions-ui-preview-modal-close-preview = Zamknij podgląd
-# Context: preview_modal
-extensions-ui-preview-modal-creator-preview = Podgląd od twórcy
-# Context: preview_modal
-extensions-ui-preview-modal-example-deleted-message-appearance = Przykładowy wygląd usuniętej wiadomości
-# Context: preview_modal
-extensions-ui-preview-modal-selecting-artwork-sends-it-as-an-image-attachment = Wybranie grafiki powoduje wysłanie jej jako załącznika graficznego.
-extensions-ui-preview-modal-unavailable-artwork-falls-back-to-images = Niedostępne emoji i naklejki są wysyłane jako załączniki graficzne.
 # Context: settings
 extensions-ui-settings-no-extensions-yet = Nie ma jeszcze żadnych rozszerzeń
 # Context: settings
@@ -1038,8 +1035,6 @@ extensions-ui-theme-preview-bar-theme-preview = Podgląd motywu
 extensions-ui-toolbar-checking-for-packages-and-updates = Sprawdzanie pakietów i aktualizacji
 # Context: toolbar
 extensions-ui-toolbar-clear-search = Wyczyść wyszukiwanie
-# Context: toolbar
-extensions-ui-toolbar-dismiss = Zamknij
 # Context: toolbar
 extensions-ui-toolbar-import-theme = Importuj motyw…
 # Context: toolbar
@@ -4826,6 +4821,14 @@ text-menu-cut = Wytnij
 text-menu-copy = Kopiuj
 text-menu-paste = Wklej
 text-menu-select-all = Zaznacz wszystko
+# Context: text_menu
+spelling-no-suggestions = Brak sugestii
+# Context: text_menu
+spelling-add-to-dictionary = Dodaj do słownika
+# Context: text_menu
+spelling-check-spelling = Sprawdzanie pisowni
+# Context: text_menu
+spelling-languages = Języki
 # Context: media_box
 forum-composer-attached-files =
     { $count ->
@@ -4985,7 +4988,6 @@ extensions-ui-card-body-details = Szczegóły
 extensions-ui-details-modal-author = Autor
 extensions-ui-details-modal-capabilities = Deklarowane uprawnienia
 extensions-ui-details-modal-disable = Wyłącz rozszerzenie
-extensions-ui-details-modal-enable-to-use-tools = Włącz to rozszerzenie, aby korzystać z jego ustawień i narzędzi.
 extensions-ui-details-modal-license = Licencja
 extensions-ui-details-modal-no-capabilities = Rozszerzenie nie deklaruje żadnych uprawnień.
 extensions-ui-details-modal-no-description = Nie podano opisu.
@@ -4994,7 +4996,6 @@ extensions-ui-details-modal-package-information-and-native-tools = Szczegóły p
 extensions-ui-details-modal-plugin-id = Identyfikator wtyczki
 extensions-ui-details-modal-review-enable = Sprawdź i włącz
 extensions-ui-details-modal-retry-cleanup = Ponów usuwanie danych
-extensions-ui-details-modal-settings-and-tools = Ustawienia i narzędzia
 extensions-ui-details-modal-version = Wersja
 fonts-show-search = Szukaj zainstalowanych czcionek
 fonts-show-loading = Wczytywanie zainstalowanych czcionek…
@@ -5006,9 +5007,9 @@ invites-show-in-voice = Na kanale głosowym: { $count }
 invites-show-members-see-voice = Tylko członkowie serwera mogą zobaczyć uczestników kanału głosowego
 invites-show-established = Utworzono { $date }
 reading-chat-reading-settings-hide-blocked-messages = Ukrywaj wiadomości zablokowanych użytkowników
-reading-chat-reading-settings-hide-blocked-messages-description = Ukrywaj na tym urządzeniu wiadomości zablokowanych osób. Wiadomości pozostaną na Discordzie i zachowają oznaczenia przeczytania.
+reading-chat-reading-settings-hide-blocked-messages-description = Domyślnie wiadomości zablokowanych osób są zwinięte w wiersz „Zablokowane wiadomości”. Włącz, aby całkowicie usunąć te wiersze na tym urządzeniu. Wiadomości pozostaną na Discordzie i zachowają oznaczenia przeczytania.
 reading-chat-reading-settings-hide-ignored-messages = Ukrywaj również wiadomości ignorowanych użytkowników
-reading-chat-reading-settings-hide-ignored-messages-description = Uwzględniaj ignorowanych autorów w lokalnym filtrze. Nie ukrywaj wiadomości, jeśli stan relacji z autorem jest nieznany.
+reading-chat-reading-settings-hide-ignored-messages-description = Całkowicie usuwaj także wiadomości ignorowanych osób zamiast zwijać je w wiersz „Zignorowane wiadomości”. Nie ukrywaj ani nie zwijaj wiadomości, jeśli stan relacji z autorem jest nieznany.
 reading-chat-reading-settings-show-server-tags = Wyświetlaj tagi serwerów na czacie
 reading-chat-reading-settings-show-server-tags-description = Pokazuj obok nazwy autora tag serwera wybrany w jego profilu.
 
@@ -5253,3 +5254,42 @@ keybinds-side-modifier-needs-global = Włącz globalne skróty klawiszowe, aby u
 voice-voice-processing-controls-confirm-before-switching-calls = Potwierdzaj przed przełączeniem rozmów
 
 voice-voice-processing-controls-ask-before-leaving-your-current-call-to-join-another = Pytaj przed opuszczeniem bieżącej rozmowy w celu dołączenia do innej.
+server-privacy-title = Ustawienia prywatności
+server-privacy-dms = Wiadomości prywatne
+server-privacy-dms-detail = Zezwalaj na wiadomości prywatne od innych członków tego serwera
+server-privacy-requests = Prośby o wiadomość
+server-privacy-requests-detail = Filtruj wiadomości od członków serwera, których możesz nie znać.
+server-privacy-activity = Udostępniaj moją aktywność
+server-privacy-activity-detail = Udostępniaj informacje o aktywności z gier i połączonych aplikacji, w tym kiedy i jak z nich korzystam.
+server-privacy-joining = Dołączanie do aktywności
+server-privacy-joining-detail = Zezwalaj użytkownikom na dołączanie do Twojej aktywności na tym serwerze.
+server-privacy-done = Gotowe
+
+# Context: folded_messages
+timeline-folded-blocked-messages =
+    { $count ->
+        [one] { $count } zablokowana wiadomość
+        [few] { $count } zablokowane wiadomości
+        [many] { $count } zablokowanych wiadomości
+       *[other] { $count } zablokowanej wiadomości
+    }
+# Context: folded_messages
+timeline-folded-ignored-messages =
+    { $count ->
+        [one] { $count } zignorowana wiadomość
+        [few] { $count } zignorowane wiadomości
+        [many] { $count } zignorowanych wiadomości
+       *[other] { $count } zignorowanej wiadomości
+    }
+# Context: folded_messages
+timeline-folded-messages-show =
+    { $count ->
+        [one] Pokaż wiadomość
+       *[other] Pokaż wiadomości
+    }
+# Context: folded_messages
+timeline-folded-messages-hide =
+    { $count ->
+        [one] Ukryj wiadomość
+       *[other] Ukryj wiadomości
+    }

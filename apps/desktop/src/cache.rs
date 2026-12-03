@@ -365,7 +365,8 @@ impl Cache {
 							accounts
 								.iter()
 								.map(model::SavedAccount::heap_bytes)
-								.sum::<usize>() + accounts.capacity() * size_of::<model::SavedAccount>()
+								.sum::<usize>()
+								+ accounts.capacity() * size_of::<model::SavedAccount>()
 						}) + pruned.capacity() * size_of::<Id>()
 					}
 					_ => 0,
@@ -1143,6 +1144,7 @@ mod tests {
 			freshness: model::Freshness::Fresh,
 			channels: vec![model::Channel {
 				user_limit: None,
+				bitrate: None,
 				slowmode: 0,
 				id: channel,
 				guild: None,
