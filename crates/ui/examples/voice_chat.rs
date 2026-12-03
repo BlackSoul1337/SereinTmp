@@ -192,6 +192,7 @@ fn main() {
 				streamer: Some(model::Id(7)),
 				texture: Some(stream_view),
 				status: "",
+				..Default::default()
 			};
 		}
 		assert_eq!(view.voice_stream_volume(), 100);
@@ -354,6 +355,7 @@ fn main() {
 						streamer: Some(model::Id(7)),
 						texture: Some(stream_view),
 						status: "",
+						..Default::default()
 					};
 				}
 			}

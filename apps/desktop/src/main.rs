@@ -2220,6 +2220,7 @@ impl Desktop {
 				streamer: Some(peer),
 				texture: Some(egui::load::SizedTexture::from_handle(&texture)),
 				status: "Watching the stream",
+				zoom: None,
 			};
 			demo_textures.push(texture);
 			// `--demo-focus` additionally opens the enlarged stage layout.
