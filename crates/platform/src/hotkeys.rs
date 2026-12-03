@@ -415,29 +415,23 @@ impl Hotkeys {
 
 	/// Whether this exact chord is owned by a native global registration.
 	pub fn is_global(&self, action: KeybindAction, chord: &KeyChord) -> bool {
-		if self
+		let native = self
 			.registered
 			.iter()
 			.any(|(_, registered, current)| *registered == action && current == chord)
-		{
-			return true;
-		}
-		if let Some(poller) = &self.poller
-			&& poller.owns_focused(action, chord)
-		{
-			return true;
-		}
+			|| self
+				.poller
+				.as_ref()
+				.is_some_and(|poller| poller.owns_focused(action, chord));
 		#[cfg(target_os = "linux")]
-		if self
-			.portal_chords
-			.lock()
-			.expect("portal chords poisoned")
-			.iter()
-			.any(|(registered, current)| *registered == action && current == chord)
-		{
-			return true;
-		}
-		false
+		let native = native
+			|| self
+				.portal_chords
+				.lock()
+				.expect("portal chords poisoned")
+				.iter()
+				.any(|(registered, current)| *registered == action && current == chord);
+		native
 	}
 
 	/// Bits for mute/deafen bindings currently owned by the native global registrar.
